@@ -58,6 +58,7 @@ button{cursor:pointer}
 .fo{left:-.19%;top:-60.76%;width:100.68%;height:61.64%;transform-origin:50% 98.57%}
 .inner{left:-.19%;top:-.59%;width:100.48%;height:43.78%;transform:translateZ(-5px)}
 .pocket{left:-.29%;top:-1.61%;width:101.07%;height:103.22%;transform:translateZ(3px)}
+.rib{transform:translateZ(7px);filter:drop-shadow(0 2px 2px rgba(20,22,40,.35))}
 .fc{left:-.29%;top:-.15%;width:101.45%;height:73.65%;transform-origin:50% .2%}
 </style>
 <main class="gift" id="gift">
@@ -72,6 +73,9 @@ button{cursor:pointer}
         <img class="pc-img inner" src="assets/inner.webp" alt="" draggable="false">
         <img class="pc-img pocket" src="assets/pocket.webp" alt="" draggable="false">
         <img class="pc-img fc" id="fc" src="assets/flapclosed.webp" alt="" draggable="false">
+        <img class="pc-img rib" id="ribL" src="assets/ribL.webp" alt="" draggable="false" style="left:0%;top:46.41%;width:36.24%;height:7.32%">
+        <img class="pc-img rib" id="ribR" src="assets/ribR.webp" alt="" draggable="false" style="left:65.41%;top:46.41%;width:35.27%;height:7.32%">
+        <img class="pc-img rib" id="bow" src="assets/bow.webp" alt="" draggable="false" style="left:21.61%;top:38.21%;width:57.95%;height:41.58%">
       </div>
       <div class="card" id="card">
         <div class="face fr" data-card="front"></div>
@@ -238,7 +242,7 @@ function fill(root,o){
 }
 
 /* escena: piezas fotográficas en 3D. El sobre sigue un guion; lo que se toca va con resortes */
-const sc=$('#scene'),obj=$('#obj'),env=$('#env'),fo=$('#fo'),fc=$('#fc'),card=$('#card'),sh=$('#shadow');
+const sc=$('#scene'),obj=$('#obj'),env=$('#env'),fo=$('#fo'),fc=$('#fc'),card=$('#card'),sh=$('#shadow'),ribL=$('#ribL'),ribR=$('#ribR'),bow=$('#bow');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eo=t=>1-Math.pow(1-t,3),ei=t=>t*t;
 const seg=(t,a,b,e=io)=>e(Math.min(1,Math.max(0,(t-a)/(b-a))));
@@ -252,7 +256,7 @@ class Spring{constructor(x,r,d){this.x=this.t=x;this.v=0;this.k=(2*Math.PI/r)**2
 const S={ix:new Spring(0,.9,.9),iy:new Spring(0,.9,.62),iz:new Spring(0,.85,1),irz:new Spring(0,.95,.7),iry:new Spring(0,.9,.8),
   press:new Spring(1,.22,1),rot:new Spring(0,.45,.8),tx:new Spring(0,.35,1),ty:new Spring(0,.35,1)};
 let phase='intro',t0=0,tIn=0,last=performance.now(),drag=null,fromEditor=false,ready=false;
-const END=4400;
+const RIB=900,END=4400+RIB;
 const HINT={intro:'',idle:'Toca el sobre',run:'',done:'Toca o desliza la tarjeta'};
 function setPhase(p){
   if(phase!==p){const h=$('#hint');h.style.opacity=0;setTimeout(()=>{h.textContent=HINT[p];h.style.opacity=1},180)}
@@ -267,7 +271,14 @@ function frame(now){
   let t=phase==='run'?now-t0:phase==='done'?END:0;
   if(phase==='run'&&t>=END){setPhase('done');S.rot.snap(360);haptic(10)}
   /* la solapa cerrada sube hasta quedar de canto; ahí toma el relevo la solapa abierta (la cara de adentro) */
-  const f1=seg(t,0,520,ei),f2=seg(t,520,1050,eo),rise=seg(t,1000,2050,eo),out=seg(t,2050,3150),spin=seg(t,2650,END,eo),settle=seg(t,1700,3300);
+  /* la cinta: se suelta el nudo, las puntas se deslizan hacia afuera y el lazo sale volando y cae */
+  const k1=seg(t,0,260,eo),k2=Math.min(1,Math.max(0,(t-120)/760)),sl=seg(t,60,820,ei);
+  bow.style.transform=`translateZ(${7+k1*24}px) translate(${ei(k2)*W*1.25}px,${(-Math.sin(Math.PI*Math.min(1,k2*1.4))*.18+ei(k2)*.55)*W}px) rotate(${k2*38}deg) scale(${1+k1*.04})`;
+  ribL.style.transform=`translateZ(7px) translate(${-sl*W*.9}px,${ei(sl)*W*.35}px) rotate(${-sl*14}deg)`;
+  ribR.style.transform=`translateZ(7px) translate(${sl*W*.9}px,${ei(sl)*W*.35}px) rotate(${sl*14}deg)`;
+  const rv=t>=RIB?'hidden':'visible';bow.style.visibility=ribL.style.visibility=ribR.style.visibility=rv;
+  const T=t-RIB;
+  const f1=seg(T,0,520,ei),f2=seg(T,520,1050,eo),rise=seg(T,1000,2050,eo),out=seg(T,2050,3150),spin=seg(T,2650,END-RIB,eo),settle=seg(T,1700,3300);
   const calm=rm||phase==='run'?0:1,sway=phase==='idle'?Math.sin(now/1500)*calm:0,bob=phase==='done'?Math.sin(now/1100)*4*calm:sway*4;
   obj.style.transform=`translate3d(${S.ix.x}px,${S.iy.x+bob}px,${S.iz.x}px) rotateZ(${S.irz.x}deg) rotateY(${S.iry.x}deg) rotateX(${lerp(20,3,settle)+sway*1.5+S.ty.x}deg) rotateY(${lerp(-14,0,settle)+sway*3+S.tx.x}deg) scale(${S.press.x})`;
   fc.style.transform=`translateZ(4px) rotateX(${f1*90}deg)`;fc.style.visibility=f1>=1?'hidden':'visible';
