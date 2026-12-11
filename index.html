@@ -87,21 +87,6 @@ body.lit .top{color:#fff}body.lit .gift h1{color:#fff}body.lit .gift .sub{color:
 .seal svg{width:46px;height:20px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))}
 </style>
 <style>
-.det{width:min(100%,420px);margin:18px auto 0;padding:18px 20px;border-radius:18px;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);color:#eef1f8;box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
-.det>*{animation:fin .6s cubic-bezier(.23,1,.32,1) both}.det>:nth-child(2){animation-delay:.06s}.det>:nth-child(3){animation-delay:.12s}.det>:nth-child(4){animation-delay:.17s}
-.det{animation:fin .7s cubic-bezier(.23,1,.32,1) both}
-.d-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.d-l{display:block;font-size:13px;color:rgba(232,236,248,.62)}
-.d-amt{font-weight:300;font-size:34px;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
-.d-from{font-size:14px;color:rgba(232,236,248,.72);text-align:right}
-.d-msg{margin:12px 0 0;font-weight:300;font-size:16px;line-height:1.45;color:#f2f4fa}
-.d-code{width:100%;margin-top:14px;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-radius:12px;border:1px dashed rgba(255,255,255,.3);background:rgba(255,255,255,.05);color:#fff;text-align:left;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s ease}
-.d-code:active{transform:scale(.98)}
-@media (hover:hover) and (pointer:fine){.d-code:hover{background:rgba(255,255,255,.1)}}
-.d-code b{font-weight:500;font-size:19px;letter-spacing:.06em;white-space:nowrap}
-.d-cp{font-size:14px;color:rgba(232,236,248,.8);white-space:nowrap}
-.d-note{margin:10px 0 0;font-size:13px;color:rgba(232,236,248,.6)}
-@media (prefers-reduced-transparency:reduce){.det{background:#232838;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(min-width:900px){:root{--w:min(36vw,440px)}}
 </style>
 <main class="gift" id="gift">
@@ -128,12 +113,6 @@ body.lit .top{color:#fff}body.lit .gift h1{color:#fff}body.lit .gift .sub{color:
     </div>
   </div>
   <p class="sub" id="hint" style="font-size:15px">Toca el sobre</p>
-  <section class="det" id="det" hidden aria-live="polite">
-    <div class="d-top"><div><span class="d-l">Monto</span><b class="d-amt" id="dAmt"></b></div><div class="d-from" id="dFrom"></div></div>
-    <p class="d-msg" id="dMsg"></p>
-    <button class="d-code" id="dCode" type="button"><span><span class="d-l">Código</span><b id="dC"></b></span><span class="d-cp" id="dCp">Copiar</span></button>
-    <p class="d-note" id="dNote">Presenta este código en la tienda Marea Sport.</p>
-  </section>
 </main>
 
 <style>
@@ -316,7 +295,6 @@ function setPhase(p){
   phase=p;
   sc.setAttribute('aria-label',p==='done'?'Girar la tarjeta':'Abrir el sobre');
   const a=$('#bAgain');a.style.opacity=p==='done'?1:0;a.style.pointerEvents=p==='done'?'auto':'none';
-  $('#det').hidden=p!=='done';
 }
 function endIntro(){for(const k of ['ix','iy','iz','irz','iry'])S[k].snap(0);setPhase('idle')}
 function frame(now){
@@ -414,16 +392,8 @@ function showGift(o){
   $('#gSub').textContent=o.d?`De parte de ${o.d}`:'Gift card Marea Sport';
   $('#eto').textContent='';
   $('#bBack').hidden=!fromEditor;
-  /* panel de detalles: lo mismo que la tarjeta, legible y con el código a un toque de copiar */
-  $('#dAmt').textContent=o.m?money(o.m)+' USD':'Gift card';
-  $('#dFrom').textContent=[o.p&&'Para '+o.p,o.d&&'De '+o.d].filter(Boolean).join(' · ');
-  $('#dMsg').textContent=o.msg||(o.p||o.d?'':'Un regalo para ti. Escoge lo que más te guste en Marea Sport.');$('#dMsg').hidden=!$('#dMsg').textContent;
-  $('#dC').textContent=o.c||'';$('#dCode').hidden=!o.c;
-  $('#dNote').textContent=o.c?'Presenta este código en la tienda Marea Sport.':'Válida en la tienda Marea Sport.';
-  $('#dCp').textContent='Copiar';
   fill(card,o);reset();
 }
-$('#dCode').onclick=async()=>{const c=$('#dC').textContent;try{await navigator.clipboard.writeText(c);$('#dCp').textContent='Copiado'}catch(e){$('#dCp').textContent='Mantén presionado'}haptic(6);clearTimeout(window.__cp);window.__cp=setTimeout(()=>$('#dCp').textContent='Copiar',1800)};
 
 /* editor */
 const AMTS=[25,50,75,100,150];
