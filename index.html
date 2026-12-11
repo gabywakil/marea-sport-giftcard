@@ -49,7 +49,7 @@ body.lit .top{color:#fff}body.lit .gift h1{color:#fff}body.lit .gift .sub{color:
 </header>
 
 <style>
-.gift{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 16px 40px;min-height:calc(100vh - 62px)}
+.gift{position:relative;overflow:clip;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 16px 40px;min-height:calc(100vh - 62px)}
 .gift h1{font-weight:300;font-size:clamp(28px,5.4vw,40px);line-height:1.08;margin:10px 0 2px;text-wrap:balance}
 .gift .sub{color:var(--muted);margin:0;font-size:16px;min-height:1.5em}
 .gift h1{animation:fin .7s cubic-bezier(.23,1,.32,1) .95s both;letter-spacing:-.015em}#gSub{animation:fin .7s cubic-bezier(.23,1,.32,1) 1.03s both}#hint{animation:fin .6s cubic-bezier(.23,1,.32,1) 1.35s both;transition:opacity .18s ease}
@@ -69,6 +69,7 @@ body.lit .top{color:#fff}body.lit .gift h1{color:#fff}body.lit .gift .sub{color:
 .pocket{inset:0;transform:translateZ(3px);border-radius:6px;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);background:linear-gradient(170deg,#4d5577,#424960 55%,#3a4058)}
 .pocket::before,.pocket::after,.fo::after{content:"";position:absolute;inset:0;background:var(--paper);mix-blend-mode:overlay;opacity:.22}
 .pocket::after{background:linear-gradient(180deg,#535b7f,#464e6c);clip-path:polygon(0 100%,50% 47%,100% 100%);mix-blend-mode:normal;opacity:1;filter:drop-shadow(0 -1px 0 rgba(255,255,255,.08))}
+.emb{position:absolute;right:7%;bottom:7%;width:calc(var(--w)*.17);height:calc(var(--w)*.07);color:rgba(20,24,40,.32);filter:drop-shadow(0 1px 0 rgba(255,255,255,.12))}
 .to{position:absolute;left:7%;right:60%;bottom:8%;text-align:left;transform:translateZ(4px);color:#eef0f6;font-weight:300;font-size:calc(var(--w)*.048);letter-spacing:.02em;opacity:var(--eo,1)}
 .flap{position:absolute;left:0;top:0;width:100%;height:56%;transform-origin:50% 0 -8px}
 .fo,.fi{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);opacity:var(--eo,1);backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -76,11 +77,32 @@ body.lit .top{color:#fff}body.lit .gift h1{color:#fff}body.lit .gift .sub{color:
 .fi{transform:rotateY(180deg);background:repeating-linear-gradient(90deg,#f4f0e8 0 9px,#cfd2dc 9px 10px)}
 .fs{position:absolute;inset:0;transform:translateZ(-.5px);clip-path:polygon(-2% 0,102% 0,50% 104%);background:rgba(16,18,28,.35);filter:blur(2px);opacity:var(--eo,1)}
 .halo{position:absolute;left:50%;top:44%;width:calc(var(--w)*1.5);height:calc(var(--w)*1.1);margin:calc(var(--w)*-.55) 0 0 calc(var(--w)*-.75);border-radius:50%;background:radial-gradient(closest-side,rgba(170,184,240,.38),rgba(170,184,240,.08) 60%,transparent);opacity:0;pointer-events:none}
-.rib{position:absolute;transform:translateZ(5px);background:linear-gradient(90deg,#a9aebb,#eef0f4 22%,#c9ccd5 42%,#ffffff 60%,#b7bcc8 82%,#9fa4b2);box-shadow:0 1px 3px rgba(10,12,24,.35)}
+.rib{position:absolute;transform:translateZ(5px);background:repeating-linear-gradient(0deg,rgba(255,255,255,.10) 0 1px,transparent 1px 3px),linear-gradient(90deg,#a9aebb,#eef0f4 22%,#c9ccd5 42%,#ffffff 60%,#b7bcc8 82%,#9fa4b2);background-size:auto,220% 100%;background-position:0 0,calc(50% + var(--tl,0)*1%) 0;box-shadow:0 1px 2px rgba(10,12,24,.4),0 4px 8px -4px rgba(10,12,24,.35)}
+.rib::before{content:"";position:absolute;inset:0 3px;border-left:1px dashed rgba(110,114,128,.45);border-right:1px dashed rgba(110,114,128,.45)}
+.rh{background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 3px),linear-gradient(180deg,#a9aebb,#eef0f4 22%,#c9ccd5 42%,#ffffff 60%,#b7bcc8 82%,#9fa4b2)!important;background-size:auto,100% 220%!important;background-position:0 0,0 calc(50% + var(--tl,0)*1%)!important}
+.rh::before{inset:3px 0;border:0;border-top:1px dashed rgba(110,114,128,.45);border-bottom:1px dashed rgba(110,114,128,.45)}
 .rv{left:calc(50% - var(--w)*.055);width:calc(var(--w)*.11)}.rt{top:-1.5%;height:calc(56% - 8px)}.rb{top:calc(56% - 9px);bottom:-1.5%}
-.rh{top:calc(56% - 9px - var(--w)*.045);height:calc(var(--w)*.09);background:linear-gradient(180deg,#a9aebb,#eef0f4 22%,#c9ccd5 42%,#ffffff 60%,#b7bcc8 82%,#9fa4b2)}.rl{left:-1.5%;width:calc(50% + 1.5%)}.rr{right:-1.5%;width:calc(50% + 1.5%)}
-.seal{position:absolute;left:calc(50% - 31px);top:calc(100% - 40px);width:62px;height:62px;border-radius:50%;transform:translateZ(3.5px);opacity:var(--eo,1);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:radial-gradient(circle at 32% 28%,#ffffff,#d9dbe2 38%,#a6abb9 75%,#8d93a3);box-shadow:0 3px 8px rgba(10,12,22,.45),inset 0 0 0 3px rgba(255,255,255,.35),inset 0 0 0 5px rgba(120,126,142,.35);display:grid;place-items:center;color:#5d6377}
+.rh{top:calc(56% - 9px - var(--w)*.045);height:calc(var(--w)*.09)}.rl{left:-1.5%;width:calc(50% + 1.5%)}.rr{right:-1.5%;width:calc(50% + 1.5%)}
+.seal{position:absolute;left:calc(50% - 31px);top:calc(100% - 40px);width:62px;height:62px;border-radius:50%;transform:translateZ(3.5px);opacity:var(--eo,1);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:radial-gradient(circle at calc(32% + var(--tl,0)*1.5%) calc(28% - var(--tl,0)*.5%),#ffffff,#d9dbe2 38%,#a6abb9 75%,#8d93a3);box-shadow:0 3px 8px rgba(10,12,22,.45),inset 0 0 0 3px rgba(255,255,255,.35),inset 0 0 0 5px rgba(120,126,142,.35);display:grid;place-items:center;color:#5d6377}
 .seal svg{width:46px;height:20px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))}
+</style>
+<style>
+.det{width:min(100%,420px);margin:18px auto 0;padding:18px 20px;border-radius:18px;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);color:#eef1f8;box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
+.det>*{animation:fin .6s cubic-bezier(.23,1,.32,1) both}.det>:nth-child(2){animation-delay:.06s}.det>:nth-child(3){animation-delay:.12s}.det>:nth-child(4){animation-delay:.17s}
+.det{animation:fin .7s cubic-bezier(.23,1,.32,1) both}
+.d-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.d-l{display:block;font-size:13px;color:rgba(232,236,248,.62)}
+.d-amt{font-weight:300;font-size:34px;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.d-from{font-size:14px;color:rgba(232,236,248,.72);text-align:right}
+.d-msg{margin:12px 0 0;font-weight:300;font-size:16px;line-height:1.45;color:#f2f4fa}
+.d-code{width:100%;margin-top:14px;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-radius:12px;border:1px dashed rgba(255,255,255,.3);background:rgba(255,255,255,.05);color:#fff;text-align:left;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s ease}
+.d-code:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.d-code:hover{background:rgba(255,255,255,.1)}}
+.d-code b{font-weight:500;font-size:19px;letter-spacing:.06em;white-space:nowrap}
+.d-cp{font-size:14px;color:rgba(232,236,248,.8);white-space:nowrap}
+.d-note{margin:10px 0 0;font-size:13px;color:rgba(232,236,248,.6)}
+@media (prefers-reduced-transparency:reduce){.det{background:#232838;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(min-width:900px){:root{--w:min(36vw,440px)}}
 </style>
 <main class="gift" id="gift">
   <h1 id="gTitle">Un regalo para ti</h1>
@@ -92,7 +114,7 @@ body.lit .top{color:#fff}body.lit .gift h1{color:#fff}body.lit .gift .sub{color:
         <div class="lf eb"></div>
         <div class="lf liner"></div>
         <div class="tis" id="tis"><i></i><i></i></div>
-        <div class="lf pocket"></div>
+        <div class="lf pocket"><svg class="emb" aria-hidden="true"><use href="#logo"/></svg></div>
         <div class="to" id="eto" hidden></div>
         <i class="rib rv rt"></i><i class="rib rv rb"></i><i class="rib rh rl"></i><i class="rib rh rr"></i>
         <div class="flap" id="flap"><div class="fs"></div><div class="fo"></div><div class="fi"></div>
@@ -106,6 +128,12 @@ body.lit .top{color:#fff}body.lit .gift h1{color:#fff}body.lit .gift .sub{color:
     </div>
   </div>
   <p class="sub" id="hint" style="font-size:15px">Toca el sobre</p>
+  <section class="det" id="det" hidden aria-live="polite">
+    <div class="d-top"><div><span class="d-l">Monto</span><b class="d-amt" id="dAmt"></b></div><div class="d-from" id="dFrom"></div></div>
+    <p class="d-msg" id="dMsg"></p>
+    <button class="d-code" id="dCode" type="button"><span><span class="d-l">Código</span><b id="dC"></b></span><span class="d-cp" id="dCp">Copiar</span></button>
+    <p class="d-note" id="dNote">Presenta este código en la tienda Marea Sport.</p>
+  </section>
 </main>
 
 <style>
@@ -265,9 +293,10 @@ function fill(root,o){
 
 /* escena 3D: el sobre sigue un guion (se ve una vez); todo lo que se toca va con resortes */
 const sc=$('#scene'),obj=$('#obj'),env=$('#env'),flap=$('#flap'),tis=$('#tis'),card=$('#card'),sh=$('#shadow'),nightEl=$('#night'),halo=$('#halo');
+const seal=document.querySelector('.seal');
 const ribs=[...document.querySelectorAll('.rib')].map((el,i)=>({el,dx:[0,0,-1,1][i],dy:[-1,1,0,0][i],r:[-14,10,-8,12][i]}));
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eo=t=>1-Math.pow(1-t,3);
+const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eo=t=>1-Math.pow(1-t,3),ei=t=>t*t;
 const seg=(t,a,b,e=io)=>e(Math.min(1,Math.max(0,(t-a)/(b-a))));
 const lerp=(a,b,k)=>a+(b-a)*k;
 const project=(v,d=.996)=>(v/1000)*d/(1-d);
@@ -280,13 +309,14 @@ class Spring{constructor(x,r,d){this.x=this.t=x;this.v=0;this.k=(2*Math.PI/r)**2
 const S={ix:new Spring(0,.9,.9),iy:new Spring(0,.9,.62),iz:new Spring(0,.85,1),irz:new Spring(0,.95,.7),iry:new Spring(0,.9,.8),
   press:new Spring(1,.22,1),rot:new Spring(0,.45,.8),tx:new Spring(0,.35,1),ty:new Spring(0,.35,1)};
 let phase='intro',t0=0,tIn=0,last=performance.now(),drag=null,fromEditor=false;
-const END=4800;let burstDone=false,lit=false;
+const END=5150;let burstDone=false,lit=false;
 const HINT={intro:'',idle:'Toca el sobre',run:'',done:'Toca o desliza la tarjeta'};
 function setPhase(p){
   if(phase!==p){const h=$('#hint');h.style.opacity=0;setTimeout(()=>{h.textContent=HINT[p];h.style.opacity=1},180)}
   phase=p;
   sc.setAttribute('aria-label',p==='done'?'Girar la tarjeta':'Abrir el sobre');
   const a=$('#bAgain');a.style.opacity=p==='done'?1:0;a.style.pointerEvents=p==='done'?'auto':'none';
+  $('#det').hidden=p!=='done';
 }
 function endIntro(){for(const k of ['ix','iy','iz','irz','iry'])S[k].snap(0);setPhase('idle')}
 function frame(now){
@@ -295,24 +325,28 @@ function frame(now){
   if(phase==='intro'&&now-tIn>400&&Math.abs(S.iy.x)<1&&Math.abs(S.iy.v)<30)setPhase('idle');
   let t=phase==='run'?now-t0:phase==='done'?END:0;
   if(phase==='run'&&t>=END){setPhase('done');S.rot.snap(360);haptic(10)}
-  const rb=seg(t,0,520,eo),F=180*seg(t,380,1300),ti=seg(t,800,1850,eo),rise=seg(t,1350,2400,eo),out=seg(t,2400,3500),spin=seg(t,3000,END,eo),settle=seg(t,2050,3650),night=seg(t,2150,3400);
-  for(const r of ribs){r.el.style.transform=`translateZ(5px) translate(${r.dx*rb*W*.7}px,${r.dy*rb*W*.45}px) rotate(${r.r*rb}deg)`;r.el.style.opacity=1-rb}
+  const ph=seg(t,0,700,ei),pv=seg(t,160,860,ei),sp=seg(t,620,820,io),F=180*seg(t,780,1650),ti=seg(t,1150,2200,eo),rise=seg(t,1700,2750,eo),out=seg(t,2750,3850),spin=seg(t,3350,END,eo),settle=seg(t,2400,4000),night=seg(t,2500,3750);
+  /* la cinta se jala: la horizontal sale hacia la derecha pasando bajo el sello, la vertical hacia arriba */
+  for(const r of ribs){const k=r.dy?pv:ph;r.el.style.transform=r.dy?`translateZ(5px) translateY(${-k*W*1.05}px)`:`translateZ(5px) translateX(${k*W*1.25}px)`;r.el.style.opacity=1-seg(k,.3,.8,io)}
+  seal.style.transform=`translateZ(${3.5+Math.sin(sp*Math.PI)*6}px) scale(${1+Math.sin(sp*Math.PI)*.06})`;
+  obj.style.setProperty('--tl',(S.tx.x*3).toFixed(1));
   nightEl.style.opacity=night;halo.style.opacity=night;
   if(night>.5!==lit){lit=night>.5;document.body.classList.toggle('lit',lit)}
-  if(phase==='run'&&!burstDone&&t>2500){burstDone=true;burst()}
+  if(phase==='run'&&!burstDone&&t>2850){burstDone=true;burst()}
   fxDraw(dt,night);
   const calm=rm||phase==='run'?0:1,sway=phase==='idle'?Math.sin(now/1500)*calm:0,bob=phase==='done'?Math.sin(now/1100)*4*calm:sway*4;
   obj.style.transform=`translate3d(${S.ix.x}px,${S.iy.x+bob}px,${S.iz.x}px) rotateZ(${S.irz.x}deg) rotateY(${S.iry.x}deg) rotateX(${lerp(22,3,settle)+sway*1.5+S.ty.x}deg) rotateY(${lerp(-16,0,settle)+sway*3+S.tx.x}deg) scale(${S.press.x})`;
   flap.style.transform=`translateZ(4px) rotateX(${F}deg)`;
   tis.style.transform=`translateZ(-3px) translateY(${-ti*.17*W}px)`;
-  env.style.transform=`translate3d(0,${out*1.05*W}px,${-out*220}px) rotateX(${out*25}deg)`;
-  env.style.setProperty('--eo',1-Math.min(1,Math.max(0,(out-.5)/.4)));env.style.visibility=out>=1?'hidden':'visible';
+  env.style.transform=`translate3d(0,${ei(out)*1.9*W}px,${-out*160}px) rotateX(${out*18}deg)`;
+  env.style.setProperty('--eo',1-Math.min(1,Math.max(0,(out-.82)/.18)));env.style.visibility=out>=1?'hidden':'visible';
   const a=phase==='done'?S.rot.x:360*spin;
   const lift=phase==='done'?Math.min(70,Math.abs(S.rot.x-S.rot.t)*.4+(drag&&drag.moved?30:0)):0;
   const y=lerp(-.62*cH*rise,-.03*W,out),z=lerp(-1,150,out)+lift;
   card.style.transform=`translate3d(0,${y}px,${z}px) rotateY(${a}deg) rotateX(${phase==='run'?Math.sin(spin*Math.PI)*8:0}deg)`;
   const n=((a%360)+360)%360;
-  card.style.setProperty('--s',n/360*200-50);card.style.setProperty('--f',(n/360*200+38+S.tx.x*6+S.ty.x*3).toFixed(1));
+  const cyc=(now%7000),gl=phase==='done'&&!drag&&!rm&&cyc<1100?cyc/1100:-1;
+  card.style.setProperty('--s',gl>=0?lerp(130,-40,io(gl)):n/360*200-50);card.style.setProperty('--f',(n/360*200+38+S.tx.x*6+S.ty.x*3).toFixed(1));
   card.style.setProperty('--gx',(50-S.tx.x*3-(n>90&&n<270?0:0))+'%');card.style.setProperty('--gy',(28+S.ty.x*3)+'%');
   const land=1-Math.min(1,Math.abs(S.iy.x)/(W*1.8));
   sh.style.transform=`translateX(${-S.tx.x*1.6}px) scale(${lerp(1,.8,out)*lerp(.35,1,land)},${lerp(1,.9,out)*lerp(.35,1,land)})`;
@@ -380,8 +414,16 @@ function showGift(o){
   $('#gSub').textContent=o.d?`De parte de ${o.d}`:'Gift card Marea Sport';
   $('#eto').textContent='';
   $('#bBack').hidden=!fromEditor;
+  /* panel de detalles: lo mismo que la tarjeta, legible y con el código a un toque de copiar */
+  $('#dAmt').textContent=o.m?money(o.m)+' USD':'Gift card';
+  $('#dFrom').textContent=[o.p&&'Para '+o.p,o.d&&'De '+o.d].filter(Boolean).join(' · ');
+  $('#dMsg').textContent=o.msg||(o.p||o.d?'':'Un regalo para ti. Escoge lo que más te guste en Marea Sport.');$('#dMsg').hidden=!$('#dMsg').textContent;
+  $('#dC').textContent=o.c||'';$('#dCode').hidden=!o.c;
+  $('#dNote').textContent=o.c?'Presenta este código en la tienda Marea Sport.':'Válida en la tienda Marea Sport.';
+  $('#dCp').textContent='Copiar';
   fill(card,o);reset();
 }
+$('#dCode').onclick=async()=>{const c=$('#dC').textContent;try{await navigator.clipboard.writeText(c);$('#dCp').textContent='Copiado'}catch(e){$('#dCp').textContent='Mantén presionado'}haptic(6);clearTimeout(window.__cp);window.__cp=setTimeout(()=>$('#dCp').textContent='Copiar',1800)};
 
 /* editor */
 const AMTS=[25,50,75,100,150];
